@@ -1,0 +1,162 @@
+{
+  "project_info": {
+    "project_number": "742496189709",
+    "project_id": "gift-store-4df43",
+    "storage_bucket": "gift-store-4df43.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:742496189709:android:fe5aa9f7dc1589f49ec444",
+        "android_client_info": {
+          "package_name": "com.example.gift_seller"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "742496189709-t83852f0pka02rl71127ogqmilrt59l3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC8ShaoIGR3dCQBU4pMRqSYhu36qhpEZeg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "742496189709-t83852f0pka02rl71127ogqmilrt59l3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "742496189709-658dcvlq5f1itttc3m689ak41djl81j0.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.giftsStore"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:742496189709:android:73ecbb6ec534483a9ec444",
+        "android_client_info": {
+          "package_name": "com.example.gift_store"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "742496189709-t83852f0pka02rl71127ogqmilrt59l3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC8ShaoIGR3dCQBU4pMRqSYhu36qhpEZeg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "742496189709-t83852f0pka02rl71127ogqmilrt59l3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "742496189709-658dcvlq5f1itttc3m689ak41djl81j0.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.giftsStore"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:742496189709:android:643c68350fbc64329ec444",
+        "android_client_info": {
+          "package_name": "com.example.gift_store_admin"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "742496189709-t83852f0pka02rl71127ogqmilrt59l3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC8ShaoIGR3dCQBU4pMRqSYhu36qhpEZeg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "742496189709-t83852f0pka02rl71127ogqmilrt59l3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "742496189709-658dcvlq5f1itttc3m689ak41djl81j0.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.giftsStore"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:742496189709:android:1e483152f54287079ec444",
+        "android_client_info": {
+          "package_name": "com.example.gifts_store"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "742496189709-2ilsd7qeet9a6pprd6abcdqaluibkmp1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.gifts_store",
+            "certificate_hash": "440a4c1c029188c3f7b4d4adf299016d0dddda66"
+          }
+        },
+        {
+          "client_id": "742496189709-t83852f0pka02rl71127ogqmilrt59l3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC8ShaoIGR3dCQBU4pMRqSYhu36qhpEZeg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "742496189709-t83852f0pka02rl71127ogqmilrt59l3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "742496189709-658dcvlq5f1itttc3m689ak41djl81j0.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.giftsStore"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
