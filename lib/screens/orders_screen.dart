@@ -23,19 +23,16 @@ class _OrdersScreenState extends State<OrdersScreen> {
               fit: BoxFit.cover,
             ),
           ),
-          child: Container(),
         ),
         title: const Text(
-          " الطلبات",
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-          ),
+          "الطلبات",
+          style: TextStyle(fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
       ),
       body: Column(
         children: [
-          // ================= FILTER BUTTONS =================
+          // ================= FILTER =================
           Padding(
             padding: const EdgeInsets.all(10),
             child: Row(
@@ -49,7 +46,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
             ),
           ),
 
-          // ================= ORDERS =================
+          // ================= ORDERS LIST =================
           Expanded(
             child: StreamBuilder<QuerySnapshot>(
               stream: FirebaseFirestore.instance
@@ -58,14 +55,12 @@ class _OrdersScreenState extends State<OrdersScreen> {
                   .snapshots(),
               builder: (context, snapshot) {
                 if (!snapshot.hasData) {
-                  return const Center(
-                    child: CircularProgressIndicator(),
-                  );
+                  return const Center(child: CircularProgressIndicator());
                 }
 
                 var orders = snapshot.data!.docs;
 
-                // ================= LOCAL FILTER =================
+                // فلترة الحالة
                 if (selectedStatus != "all") {
                   orders = orders.where((order) {
                     return order['status'] == selectedStatus;
@@ -73,9 +68,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                 }
 
                 if (orders.isEmpty) {
-                  return const Center(
-                    child: Text("لا توجد طلبات"),
-                  );
+                  return const Center(child: Text("لا توجد طلبات"));
                 }
 
                 return ListView.builder(
@@ -83,7 +76,8 @@ class _OrdersScreenState extends State<OrdersScreen> {
                   itemBuilder: (context, index) {
                     final order = orders[index];
 
-                    List items = order['items'] ?? [];
+                    List items =
+                        (order.data() as Map<String, dynamic>)['items'] ?? [];
 
                     return Card(
                       margin: const EdgeInsets.all(12),
@@ -97,9 +91,18 @@ class _OrdersScreenState extends State<OrdersScreen> {
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        subtitle: Text(order['status']),
+                        subtitle: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text("الحالة: ${order['status']}"),
+                            Text(
+                                "العميل: ${order['customerName'] ?? 'غير معروف'}"),
+                            Text(
+                                "العنوان: ${order['customerAddress'] ?? 'غير معروف'}"),
+                          ],
+                        ),
                         children: [
-                          // ================= PRODUCTS =================
+                          // ================= ITEMS =================
                           ...items.map((item) {
                             return ListTile(
                               leading: Image.network(
@@ -109,19 +112,16 @@ class _OrdersScreenState extends State<OrdersScreen> {
                                 fit: BoxFit.cover,
                               ),
                               title: Text(item['name']),
-                              subtitle: Text(
-                                "الكمية: ${item['quantity']}",
-                              ),
-                              trailing: Text(
-                                "${item['price']} ريال",
-                              ),
+                              subtitle: Text("الكمية: ${item['quantity']}"),
+                              trailing: Text("${item['price']} ريال"),
                             );
-                          }).toList(),
+                          }),
 
                           const SizedBox(height: 10),
 
                           // ================= ACTIONS =================
                           if (order['status'] == "pending")
+                            // ================= ACTIONS =================
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                               children: [
@@ -152,6 +152,18 @@ class _OrdersScreenState extends State<OrdersScreen> {
                                     });
                                   },
                                   child: const Text("رفض"),
+                                ),
+                                ElevatedButton(
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: Colors.grey,
+                                  ),
+                                  onPressed: () async {
+                                    await FirebaseFirestore.instance
+                                        .collection('orders')
+                                        .doc(order.id)
+                                        .delete();
+                                  },
+                                  child: const Text("حذف"),
                                 ),
                               ],
                             ),
